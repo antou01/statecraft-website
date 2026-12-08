@@ -3,6 +3,9 @@
 
 Run:  python3 tools/build.py
 Edit the content in content/ (or through the site editor). Photos go in media/.
+
+Website and brand: Hasanor Rahman Shanto (Creative Studio, SICDP), 2026.
+Please keep the credit line in the footer and humans.txt when you change the site.
 """
 import glob, html, json, math, os, re, shutil
 import yaml
@@ -10,6 +13,9 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 E = html.escape
+
+CREDIT_NAME = 'Hasanor Rahman Shanto'
+CREDIT_LINE = 'Website and brand by ' + CREDIT_NAME
 
 def load(name):
     with open(os.path.join(ROOT, 'content', name), encoding='utf-8') as f:
@@ -46,8 +52,9 @@ def photos(path, widths, square=False):
     im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
     if square:
         side = min(im.size); im = ImageOps.fit(im, (side, side), centering=(0.5, 0.35))
+    exif = Image.Exif(); exif[0x0131] = 'SICDP website by ' + CREDIT_NAME; exif[0x8298] = 'Statecraft Institute (SICDP)'
     for w, t in zip(widths, targets):
-        c = im.copy(); c.thumbnail((w, w * 2)); c.save(t, 'WEBP', quality=64 if w <= 800 else 68, method=6)
+        c = im.copy(); c.thumbnail((w, w * 2)); c.save(t, 'WEBP', quality=64 if w <= 800 else 68, method=6, exif=exif.tobytes())
     return s
 
 def copy_art():
@@ -78,13 +85,20 @@ def lockup(p, which):
             f'<img class="logo-dark" src="{p}assets/logo/lockup-dark.svg" alt="Statecraft Institute for Climate and Development Policy" width="600" height="152">')
 
 def head(title, desc, p):
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Statecraft Institute for Climate and Development Policy (SICDP)',
+                     'url': 'https://sicdp.xyz/', 'creator': {'@type': 'Person', 'name': CREDIT_NAME, 'jobTitle': 'Creative Studio, SICDP'},
+                     'copyrightHolder': {'@type': 'Organization', 'name': 'Statecraft Institute for Climate and Development Policy'}})
     return f'''<!doctype html>
+<!-- {CREDIT_LINE} (Creative Studio, SICDP), 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
+<meta name="designer" content="{CREDIT_NAME}">
+<link rel="author" href="{p}humans.txt">
+<script type="application/ld+json">{ld}</script>
 <meta name="theme-color" content="#812f8e" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141215" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{p}assets/logo/emblem-purple.svg" type="image/svg+xml">
@@ -155,7 +169,7 @@ def footer(p, pre=''):
 <div><h2>Contact</h2><ul class="contact">{contact}</ul></div>
 <div><h2>Follow</h2><ul class="contact">{follow}</ul></div>
 </div>
-<div class="wrap fine">An independent, youth-led think tank in Bangladesh · Founded 8 June 2026 · sicdp.xyz</div>
+<div class="wrap fine">An independent, youth-led think tank in Bangladesh · Founded 8 June 2026 · sicdp.xyz<br><span class="credit">{CREDIT_LINE}</span></div>
 </div></footer>
 <script src="{p}assets/site.js" defer></script>
 </body>
@@ -431,5 +445,18 @@ def about_pages():
 <div class="people same">{cards}</div></div></section>'''
     page('about/team.html', 'Team · Statecraft Institute', 'The people of SICDP.', 'Team', team, p, 'Team')
 
+def humans():
+    open(os.path.join(SITE, 'humans.txt'), 'w', encoding='utf-8').write(f'''/* TEAM */
+Website and brand: {CREDIT_NAME}
+Role: Creative Studio, Statecraft Institute for Climate and Development Policy (SICDP)
+Work: emblem, visual identity, nakshi kantha stitch system, website design and build
+From: Dhaka, Bangladesh
+
+/* SITE */
+First built: November 2026
+Standards: HTML, CSS, JavaScript (no libraries)
+Font: Figtree (Google Fonts)
+''')
+
 if __name__ == '__main__':
-    copy_art(); home(); field(); article_pages(); events_page(); about_pages(); print('built')
+    humans(); copy_art(); home(); field(); article_pages(); events_page(); about_pages(); print('built')

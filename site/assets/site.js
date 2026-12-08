@@ -1,3 +1,4 @@
+/* Website and brand by Hasanor Rahman Shanto (Creative Studio, SICDP), 2026. Please keep this line. */
 /* Statecraft Institute site behaviour. Small on purpose: no libraries. */
 (function () {
   var doc = document.documentElement;

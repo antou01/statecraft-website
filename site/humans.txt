@@ -1,0 +1,10 @@
+/* TEAM */
+Website and brand: Hasanor Rahman Shanto
+Role: Creative Studio, Statecraft Institute for Climate and Development Policy (SICDP)
+Work: emblem, visual identity, nakshi kantha stitch system, website design and build
+From: Dhaka, Bangladesh
+
+/* SITE */
+First built: November 2026
+Standards: HTML, CSS, JavaScript (no libraries)
+Font: Figtree (Google Fonts)

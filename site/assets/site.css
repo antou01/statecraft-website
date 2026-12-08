@@ -1,3 +1,4 @@
+/* Website and brand by Hasanor Rahman Shanto (Creative Studio, SICDP), 2026. Please keep this line. */
 /* Statecraft Institute (SICDP) site styles.
    Layout idea: the emblem's colours as bands of cloth, joined by one purple running stitch. */
 :root {
@@ -427,3 +428,4 @@ dialog.viewer { max-width: min(1100px, 96vw); }
 [hidden] { display: none !important; }
 .timeline .cal span.long { font-size: .72rem; }
 .focus .card .art { background: currentColor; }
+footer.site .fine .credit { opacity: .85; }
